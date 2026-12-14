@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Last Light · Case Study · Derick Liew</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;700&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@400;500&family=Special+Elite&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#0a0606;--card:#140c0b;--line:#2a1a17;--text:#f1e6e2;--muted:#b09a93;--dim:#7a625b;
+  --ember:#ff5a2e;--ember2:#ffb38a;--cyan:#5ef2ff;--rad:#d9f24a}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{background:var(--bg);color:var(--text);font-family:Inter,system-ui,sans-serif;line-height:1.7;overflow-x:hidden}
+a{color:inherit;text-decoration:none}
+.wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+h1,h2,h3{font-family:'Space Grotesk',sans-serif;line-height:1.15;letter-spacing:-.01em}
+.mono{font-family:'JetBrains Mono',monospace}
+.eyebrow{font-family:'JetBrains Mono';font-size:.78rem;color:var(--ember);letter-spacing:.14em;text-transform:uppercase}
+
+/* top bar */
+.bar{position:fixed;top:0;left:0;right:0;z-index:40;background:rgba(10,6,6,.7);backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.bar .wrap{display:flex;justify-content:space-between;align-items:center;height:60px;font-size:.9rem}
+.bar a{color:var(--muted)}.bar a:hover{color:var(--text)}
+.progress{position:fixed;top:60px;left:0;height:2px;background:linear-gradient(90deg,var(--ember),var(--ember2));z-index:41;width:0}
+
+/* hero */
+.hero{position:relative;height:100vh;min-height:640px;display:flex;align-items:center;justify-content:center;text-align:center;overflow:hidden;
+  background:radial-gradient(ellipse 90% 60% at 50% 0%,#8a1e0c 0%,#3a0d06 40%,#0a0606 80%)}
+#ash{position:absolute;inset:0;width:100%;height:100%}
+.city{position:absolute;bottom:0;left:0;right:0;height:38%;pointer-events:none;
+  background:
+  linear-gradient(#070303,#070303) 2% 100%/8% 55% no-repeat,linear-gradient(#070303,#070303) 9% 100%/6% 80% no-repeat,
+  linear-gradient(#070303,#070303) 15% 100%/10% 40% no-repeat,linear-gradient(#070303,#070303) 24% 100%/5% 95% no-repeat,
+  linear-gradient(#070303,#070303) 30% 100%/11% 60% no-repeat,linear-gradient(#070303,#070303) 58% 100%/9% 70% no-repeat,
+  linear-gradient(#070303,#070303) 67% 100%/6% 45% no-repeat,linear-gradient(#070303,#070303) 74% 100%/12% 85% no-repeat,
+  linear-gradient(#070303,#070303) 88% 100%/7% 50% no-repeat,linear-gradient(#070303,#070303) 96% 100%/6% 72% no-repeat,
+  linear-gradient(transparent,#0a0606 95%)}
+.beacon{position:absolute;left:50%;bottom:0;width:5px;height:58%;background:#070303;transform:translateX(-50%)}
+.beacon::before{content:'';position:absolute;top:-8px;left:-6px;width:17px;height:17px;border-radius:50%;background:var(--ember);
+  box-shadow:0 0 40px 16px rgba(255,90,46,.55);animation:bl 2.2s infinite}
+@keyframes bl{50%{opacity:.2;box-shadow:0 0 10px 2px rgba(255,90,46,.3)}}
+.hero-in{position:relative;z-index:2;padding:0 20px;margin-top:-12vh}
+.hero h1{font-size:clamp(3.6rem,13vw,9rem);letter-spacing:.22em;font-weight:700;color:#ffe3d6;
+  text-shadow:0 0 50px rgba(255,80,30,.55);animation:flick 6s infinite}
+@keyframes flick{0%,92%,100%{opacity:1}93%{opacity:.4}94%{opacity:1}96%{opacity:.6}97%{opacity:1}}
+.radio{font-family:'Special Elite',monospace;color:var(--ember2);font-size:clamp(.95rem,2vw,1.15rem);max-width:640px;margin:18px auto 30px;min-height:3.4em;opacity:.92}
+.meta{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+.pill{font-family:'JetBrains Mono';font-size:.74rem;padding:6px 13px;border-radius:99px;border:1px solid rgba(255,140,100,.3);background:rgba(20,8,6,.6);color:var(--ember2)}
+.scroll{position:absolute;bottom:26px;left:50%;transform:translateX(-50%);z-index:2;color:var(--dim);font-size:.75rem;font-family:'JetBrains Mono';animation:bob 2s infinite}
+@keyframes bob{50%{transform:translate(-50%,6px)}}
+
+section{padding:100px 0}
+.h2{font-size:clamp(1.9rem,4vw,2.7rem);margin:10px 0 18px}
+.lead{color:var(--muted);font-size:1.05rem;max-width:700px}
+
+/* overview */
+.ov{display:grid;grid-template-columns:1.3fr 1fr;gap:50px;align-items:start}
+.facts{border:1px solid var(--line);border-radius:18px;background:var(--card);padding:26px}
+.facts div{display:flex;justify-content:space-between;padding:11px 0;border-bottom:1px dashed var(--line);font-size:.92rem}
+.facts div:last-child{border:none}
+.facts span{color:var(--dim)}
+@media(max-width:820px){.ov{grid-template-columns:1fr}}
+
+/* numbers */
+.nums{display:grid;grid-template-columns:repeat(4,1fr);gap:16px;margin-top:50px}
+.num{padding:24px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(160deg,#1a0e0c,#100908);text-align:center}
+.num b{display:block;font-family:'Space Grotesk';font-size:2.4rem;color:var(--ember2)}
+.num span{font-size:.8rem;color:var(--dim)}
+@media(max-width:700px){.nums{grid-template-columns:repeat(2,1fr)}}
+
+/* systems */
+.sys{display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:20px;margin-top:40px}
+.s{padding:28px;border-radius:18px;background:var(--card);border:1px solid var(--line);transition:.3s;position:relative;overflow:hidden}
+.s:hover{border-color:#5a2a1f;transform:translateY(-4px)}
+.s::after{content:'';position:absolute;top:0;left:0;right:0;height:2px;background:linear-gradient(90deg,transparent,var(--ember),transparent);opacity:0;transition:.3s}
+.s:hover::after{opacity:1}
+.s .i{font-size:1.6rem;margin-bottom:10px}
+.s h3{font-size:1.2rem;margin-bottom:8px}
+.s p{color:var(--muted);font-size:.92rem}
+
+/* monsters */
+.bestiary{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));gap:16px;margin-top:40px}
+.m{padding:22px;border-radius:16px;border:1px solid var(--line);background:linear-gradient(180deg,#160b0a,#0c0707);cursor:default}
+.m .eye{width:38px;height:38px;border-radius:50%;margin-bottom:14px;display:grid;place-items:center;font-size:1.2rem}
+.m h4{font-family:'Space Grotesk';font-size:1.08rem}
+.m .d{font-family:'JetBrains Mono';font-size:.7rem;color:var(--dim);margin-bottom:8px}
+.m p{font-size:.85rem;color:var(--muted)}
+
+/* architecture */
+.arch{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;margin-top:30px}
+.diagram{position:relative;border:1px solid var(--line);border-radius:20px;background:var(--card);padding:30px;aspect-ratio:1/1;max-width:440px;width:100%;justify-self:center}
+.bus{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);width:110px;height:110px;border-radius:50%;
+  display:grid;place-items:center;text-align:center;font-family:'JetBrains Mono';font-size:.78rem;color:#1a0806;font-weight:600;
+  background:radial-gradient(circle,var(--ember2),var(--ember));box-shadow:0 0 50px rgba(255,90,46,.45)}
+.node{position:absolute;transform:translate(-50%,-50%);font-family:'JetBrains Mono';font-size:.72rem;padding:6px 10px;border-radius:8px;
+  background:#1f1210;border:1px solid #3d211b;white-space:nowrap;color:var(--ember2)}
+.diagram svg{position:absolute;inset:0;width:100%;height:100%}
+.diagram line{stroke:#4a241b;stroke-width:1.2;stroke-dasharray:4 5;animation:flow 1.4s linear infinite}
+@keyframes flow{to{stroke-dashoffset:-18}}
+pre{background:#0f0807;border:1px solid var(--line);border-radius:14px;padding:20px;font-family:'JetBrains Mono';font-size:.8rem;color:#e7c7bb;overflow:auto;line-height:1.6}
+.k{color:var(--ember)}.st{color:var(--cyan)}.c{color:var(--dim)}
+@media(max-width:860px){.arch{grid-template-columns:1fr}}
+
+/* challenges */
+.ch{display:grid;gap:18px;margin-top:36px}
+.cq{display:grid;grid-template-columns:1fr 1fr;border:1px solid var(--line);border-radius:18px;overflow:hidden}
+.cq>div{padding:24px 26px}
+.cq .prob{background:#150a09}
+.cq .sol{background:#0f0c0b;border-left:1px solid var(--line)}
+.cq small{font-family:'JetBrains Mono';font-size:.7rem;letter-spacing:.1em;display:block;margin-bottom:6px}
+.cq .prob small{color:#ff7d6b}.cq .sol small{color:#7be0a4}
+.cq p{font-size:.92rem;color:var(--muted)}
+@media(max-width:720px){.cq{grid-template-columns:1fr}.cq .sol{border-left:none;border-top:1px solid var(--line)}}
+
+/* days */
+.days{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px;margin-top:36px}
+.day{padding:24px;border-radius:16px;border:1px solid var(--line);background:var(--card)}
+.day .n{font-family:'Special Elite';font-size:1.6rem;color:var(--ember2)}
+.day h4{font-family:'Space Grotesk';margin:2px 0 6px}
+.day p{font-size:.86rem;color:var(--muted)}
+
+.stack{display:flex;flex-wrap:wrap;gap:10px;margin-top:24px}
+.chip{font-family:'JetBrains Mono';font-size:.76rem;padding:6px 12px;border-radius:8px;background:#1b0f0d;border:1px solid #3a201a;color:var(--ember2)}
+
+.learn{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:18px;margin-top:34px}
+.lb{padding:24px;border-left:3px solid var(--ember);background:var(--card);border-radius:0 14px 14px 0}
+.lb h4{font-family:'Space Grotesk';margin-bottom:6px}
+.lb p{font-size:.9rem;color:var(--muted)}
+
+.end{text-align:center;padding:110px 20px;background:radial-gradient(ellipse 70% 80% at 50% 100%,#4a1308,#0a0606 70%)}
+.end h2{font-size:clamp(2rem,5vw,3.2rem);margin-bottom:12px}
+.end p{color:var(--muted);margin-bottom:30px}
+.btn{display:inline-flex;padding:13px 24px;border-radius:12px;font-weight:600;transition:.25s;margin:5px}
+.btn.f{background:linear-gradient(120deg,var(--ember),#ff3d6e);color:#fff}
+.btn.f:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,80,50,.4)}
+.btn.o{border:1px solid #4a2a22}
+.btn.o:hover{border-color:var(--ember)}
+
+.rv{opacity:0;transform:translateY(28px);transition:opacity .8s,transform .8s}
+.rv.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){.rv{opacity:1;transform:none}*{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="bar"><div class="wrap"><a href="index.html">← Back to portfolio</a><span class="mono" style="color:var(--dim)">case study · 01</span></div></div>
+<div class="progress" id="prog"></div>
+
+<header class="hero">
+  <canvas id="ash"></canvas>
+  <div class="city"></div><div class="beacon"></div>
+  <div class="hero-in">
+    <div class="eyebrow" style="margin-bottom:14px">Best project · Solo · 2026</div>
+    <h1>LAST LIGHT</h1>
+    <div class="radio" id="radio"></div>
+    <div class="meta"><span class="pill">Three.js r160</span><span class="pill">Vanilla ES modules</span><span class="pill">WebAudio</span><span class="pill">No build step</span></div>
+  </div>
+  <div class="scroll">scroll ↓</div>
+</header>
+
+<section><div class="wrap">
+  <div class="ov">
+    <div class="rv">
+      <div class="eyebrow">01 · overview</div>
+      <h2 class="h2">A survival horror game that runs in the browser</h2>
+      <p class="lead">After the <b>Twelve-Minute War</b>, the sky over Veyl City turned red and never changed back. The ash that falls carries something with it. People who breathed it in became <b>Hollows</b>: tall, pale, eyeless creatures that hunt by sound and light.</p>
+      <p class="lead" style="margin-top:14px">You play as <b>James</b>, who wakes in the basement of a collapsed hospital. All he has is a cracked radio repeating one message: <i>"Power the emergency towers. Signal us. We will come for you."</i> Each chapter of the game is one day.</p>
+      <p class="lead" style="margin-top:14px">I wanted to see how far I could take a real 3D game with only plain JavaScript, Three.js and a browser: no game engine and no build tools.</p>
+    </div>
+    <div class="facts rv">
+      <div><span>Role</span><b>Solo: design, code, story</b></div>
+      <div><span>Genre</span><b>First-person stealth horror</b></div>
+      <div><span>Platform</span><b>Desktop browser</b></div>
+      <div><span>Engine</span><b>Three.js (no game engine)</b></div>
+      <div><span>Audio</span><b>WebAudio API</b></div>
+      <div><span>Saves</span><b>localStorage, by day</b></div>
+      <div><span>Year</span><b>2026</b></div>
+    </div>
+  </div>
+  <div class="nums">
+    <div class="num rv"><b data-count="15330">0</b><span>lines of JavaScript</span></div>
+    <div class="num rv"><b data-count="25">0</b><span>ES modules</span></div>
+    <div class="num rv"><b data-count="5">0</b><span>monster types</span></div>
+    <div class="num rv"><b data-count="100">0</b><span>day chapter system</span></div>
+  </div>
+</div></section>
+
+<section style="background:linear-gradient(#0a0606,#0e0807 50%,#0a0606)"><div class="wrap">
+  <div class="eyebrow rv">02 · what I built</div>
+  <h2 class="h2 rv">Core systems</h2>
+  <p class="lead rv">Every one of these systems I wrote myself in plain JavaScript.</p>
+  <div class="sys">
+    <div class="s rv"><div class="i">👁️</div><h3>Monster AI by sound and sight</h3><p>Each Hollow patrols its own corner of the city. It hears you within about 14 m, or 22 m when you sprint, and walks over to check a noise. It also stalks you around corners, plans routes through doorways, and reacts to flares and thrown bottles.</p></div>
+    <div class="s rv"><div class="i">🤫</div><h3>Stealth & hiding</h3><p>Crouch, walk quietly or sprint, and each makes a different amount of noise. You can hide in lockers, dumpsters and wrecked cars, each with its own 3D view from inside. If a Hollow watched you climb in, it drags you out.</p></div>
+    <div class="s rv"><div class="i">☢️</div><h3>Atomic dust storms</h3><p>A radiation bar fills while you are outside. Picking up a power cell sets off a siren, then a 30-second storm. A Geiger counter clicks faster as you take in more dust, and a "SHELTERED" status shows when you're safe.</p></div>
+    <div class="s rv"><div class="i">🎒</div><h3>Inventory & crafting</h3><p>A bag with stacking slots, a hotbar on the mouse wheel and recipes for flares, flashbangs, batteries, knives and backpacks. Hunger and thirst affect your stamina, and your bag carries over from one day to the next.</p></div>
+    <div class="s rv"><div class="i">📜</div><h3>Scripted story engine</h3><p>Each day is written as data: a list of steps like <span class="mono">scene</span>, <span class="mono">radio</span>, <span class="mono">goto</span>, <span class="mono">ambush</span> and <span class="mono">npc</span>. The story runner plays them in order, so I can add a new chapter without touching the engine.</p></div>
+    <div class="s rv"><div class="i">🗺️</div><h3>Maps, keys & polish</h3><p>A small map that turns with you, a full city map, every key and mouse button rebindable, hold or toggle movement, post-processing effects, jumpscares, and a save at the start of every day.</p></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow rv">03 · bestiary</div>
+  <h2 class="h2 rv">Five monsters, five ways to survive</h2>
+  <p class="lead rv">Each monster asks the player to play differently, so stealth doesn't turn into one trick that always works.</p>
+  <div class="bestiary">
+    <div class="m rv"><div class="eye" style="background:rgba(255,90,46,.15)">🔥</div><h4>Hollow</h4><div class="d">Day 1 · sound + light</div><p>Tall and eyeless, with ember-lit sockets. It hunts by noise and your flashlight. Blind it with a flare.</p></div>
+    <div class="m rv"><div class="eye" style="background:rgba(120,255,120,.12)">🕷️</div><h4>Clinger</h4><div class="d">Day 3 · fastest</div><p>Small, with extra spider legs. It jumps onto your face; mash left click to pry it off, then press E to kick it away.</p></div>
+    <div class="m rv"><div class="eye" style="background:rgba(230,230,230,.1)">📢</div><h4>Screamer</h4><div class="d">Day 3 · alarm</div><p>Blind and slow, but hears everything. When it hears you, it screams and every monster comes running.</p></div>
+    <div class="m rv"><div class="eye" style="background:rgba(255,190,60,.12)">🪨</div><h4>Burrower</h4><div class="d">Day 3 · ambush</div><p>Waits under cracked floors. Walk normally near it and it bursts up, so you have to crouch past.</p></div>
+    <div class="m rv"><div class="eye" style="background:rgba(94,242,255,.1)">🚨</div><h4>Siren Head</h4><div class="d">Day 4 · silent</div><p>Nearly six metres tall. It makes no sound and never shows on the map.</p></div>
+  </div>
+</div></section>
+
+<section style="background:#0d0807"><div class="wrap">
+  <div class="eyebrow rv">04 · architecture</div>
+  <h2 class="h2 rv">Modules that talk through an event bus</h2>
+  <p class="lead rv">With 25 files, the code could easily have turned into a tangle. Modules don't import each other. They talk through one shared event bus, and I wrote the rules down in an <span class="mono">ARCHITECTURE.md</span> file.</p>
+  <div class="arch">
+    <div class="diagram rv" id="diag">
+      <svg id="lines"></svg>
+      <div class="bus">events.js<br>bus</div>
+    </div>
+    <div class="rv">
+<pre><span class="c">// a whole day is written as data</span>
+<span class="k">14</span>: {
+  title: <span class="st">'Rain of Ash'</span>,
+  cells: <span class="k">0</span>,
+  site: { label: <span class="st">'the library'</span>, min: <span class="k">60</span>, max: <span class="k">200</span> },
+  steps: [
+    { do: <span class="st">'radio'</span>, lines: [<span class="st">'…static…'</span>] },
+    { do: <span class="st">'goto'</span>, target: <span class="st">'site'</span> },
+    { do: <span class="st">'collect'</span>, ids: [<span class="st">'book'</span>] },
+    { do: <span class="st">'scene'</span>, lines: [[<span class="st">'JAMES'</span>, <span class="st">'…'</span>]] },
+    { do: <span class="st">'goto'</span>, target: <span class="st">'camp'</span> },
+  ],
+},</pre>
+      <p class="lead" style="margin-top:16px;font-size:.95rem">Because chapters are written as data, I add new content by writing the story. The engine's code stays the same.</p>
+    </div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow rv">05 · the story so far</div>
+  <h2 class="h2 rv">Days 1 to 4</h2>
+  <div class="days">
+    <div class="day rv"><div class="n">DAY 1</div><h4>First Night</h4><p>Wake in the hospital basement and power the tower. Nobody answers, and something watches you collapse.</p></div>
+    <div class="day rv"><div class="n">DAY 2</div><h4>Morning of Ash</h4><p>Leave Veyl City through the checkpoint gate and explore Marrow: a diner, a mall, a clinic and a gas station.</p></div>
+    <div class="day rv"><div class="n">DAY 3</div><h4>The Ward</h4><p>Wake tied to a chair. Wriggle the rope loose and pick the knot apart in a timing minigame, then escape.</p></div>
+    <div class="day rv"><div class="n">DAY 4</div><h4>Into the Pines</h4><p>Your food and water are gone. Sneak down from the hospital roof and into a forest where Siren Head hunts.</p></div>
+  </div>
+</div></section>
+
+<section style="background:#0d0807"><div class="wrap">
+  <div class="eyebrow rv">06 · challenges</div>
+  <h2 class="h2 rv">Problems I solved</h2>
+  <div class="ch">
+    <div class="cq rv"><div class="prob"><small>PROBLEM</small><p>Hollows that charged straight at you weren't scary, and they got stuck on walls.</p></div>
+      <div class="sol"><small>SOLUTION</small><p>Gave them separate senses and states: hearing ranges that change with how you move, searching where a sound came from, routing through doors, and waiting around corners ahead of you. I also made sure they never appear out of nowhere.</p></div></div>
+    <div class="cq rv"><div class="prob"><small>PROBLEM</small><p>Players could stand still somewhere safe and wait forever.</p></div>
+      <div class="sol"><small>SOLUTION</small><p>Added dust storms set off by picking up power cells, plus hunger and thirst. Now there's always a reason to move, and the player has to plan the route to the next shelter before acting.</p></div></div>
+    <div class="cq rv"><div class="prob"><small>PROBLEM</small><p>If the mouse pointer escaped the game window, the player lost control and could get caught.</p></div>
+      <div class="sol"><small>SOLUTION</small><p>The game watches pointer lock and pauses itself as soon as the pointer appears. Clicking Resume puts you straight back in.</p></div></div>
+    <div class="cq rv"><div class="prob"><small>PROBLEM</small><p>Every new chapter meant editing the core game loop.</p></div>
+      <div class="sol"><small>SOLUTION</small><p>Built a story runner that reads chapters as data. Adding a day now only means writing steps in <span class="mono">chapters.js</span>.</p></div></div>
+  </div>
+</div></section>
+
+<section><div class="wrap">
+  <div class="eyebrow rv">07 · stack</div>
+  <h2 class="h2 rv">Built with</h2>
+  <div class="stack rv">
+    <span class="chip">JavaScript (ES modules)</span><span class="chip">Three.js r160</span><span class="chip">EffectComposer post-processing</span>
+    <span class="chip">WebAudio API</span><span class="chip">Pointer Lock API</span><span class="chip">Fullscreen API</span>
+    <span class="chip">localStorage saves</span><span class="chip">Canvas 2D (minimap)</span><span class="chip">Node.js static server</span>
+  </div>
+  <div class="eyebrow rv" style="margin-top:70px">08 · what I learned</div>
+  <div class="learn">
+    <div class="lb rv"><h4>Architecture matters early</h4><p>Setting up the event bus and writing the rules down before the code grew is what kept 15,000 lines manageable.</p></div>
+    <div class="lb rv"><h4>Data-driven design</h4><p>Writing chapters as data separated the story from the engine, the same idea as config-driven features in apps.</p></div>
+    <div class="lb rv"><h4>Game feel is UX</h4><p>Sound cues, a heartbeat and screen effects tell the player what's happening without words. That's interface design too.</p></div>
+  </div>
+</div></section>
+
+<div class="end">
+  <h2>Want to see it running?</h2>
+  <p>I'm happy to demo it live or walk you through the code.</p>
+  <a class="btn f" href="mailto:aoppo9932@gmail.com">✉ Ask me for a demo</a>
+  <a class="btn o" href="index.html">← More projects</a>
+</div>
+
+<script>
+// scroll progress
+const prog=document.getElementById('prog');
+addEventListener('scroll',()=>{prog.style.width=scrollY/(document.body.scrollHeight-innerHeight)*100+'%'});
+
+// radio typewriter
+const msg='"…This is the Haven Accord. Power the emergency towers. Signal us. We will come for you…"';
+const r=document.getElementById('radio');let i=0;
+(function t(){r.textContent=msg.slice(0,i++);if(i<=msg.length)setTimeout(t,i<4?400:38+Math.random()*60)})();
+
+// ash particles
+const cv=document.getElementById('ash'),cx=cv.getContext('2d');let P=[];
+function sz(){cv.width=innerWidth;cv.height=cv.offsetHeight;
+  P=Array.from({length:140},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2.2+.4,s:Math.random()*.7+.2,d:Math.random()*.6-.3,g:Math.random()<.12}))}
+sz();addEventListener('resize',sz);
+(function loop(){cx.clearRect(0,0,cv.width,cv.height);
+  for(const p of P){p.y+=p.s;p.x+=p.d+Math.sin(p.y/50)*.25;if(p.y>cv.height){p.y=-5;p.x=Math.random()*cv.width}
+    cx.fillStyle=p.g?`rgba(255,120,60,${.5+p.r/6})`:`rgba(210,180,170,${.15+p.r/8})`;
+    if(p.g){cx.shadowBlur=8;cx.shadowColor='#ff5a2e'}else cx.shadowBlur=0;
+    cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
+  requestAnimationFrame(loop)})();
+
+// architecture diagram nodes
+const mods=['player','enemies','world','story','inventory','audio','ui','dust','minimap','effects'];
+const d=document.getElementById('diag'),svg=document.getElementById('lines');
+mods.forEach((m,k)=>{const a=k/mods.length*Math.PI*2-Math.PI/2,x=50+38*Math.cos(a),y=50+38*Math.sin(a);
+  const n=document.createElement('div');n.className='node';n.textContent=m+'.js';n.style.left=x+'%';n.style.top=y+'%';d.appendChild(n);
+  svg.innerHTML+=`<line x1="50%" y1="50%" x2="${x}%" y2="${y}%"/>`});
+
+// reveal + counters
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(!e.isIntersecting)return;e.target.classList.add('in');
+  e.target.querySelectorAll('[data-count]').forEach(n=>{const end=+n.dataset.count;let t0=null;
+    const run=ts=>{t0??=ts;const p=Math.min((ts-t0)/1500,1);n.textContent=Math.round(end*(1-Math.pow(1-p,3))).toLocaleString();if(p<1)requestAnimationFrame(run)};requestAnimationFrame(run)});
+  io.unobserve(e.target)}),{threshold:.15});
+document.querySelectorAll('.rv').forEach(n=>io.observe(n));
+</script>
+</body>
+</html>
