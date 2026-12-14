@@ -100,6 +100,23 @@ section{padding:110px 0}
 .mini-stats span{font-size:.75rem;color:#8a716a}
 .btn.fire{background:linear-gradient(120deg,#ff6b4a,#ff3d6e);color:#fff;align-self:flex-start}
 .btn.fire:hover{transform:translateY(-2px);box-shadow:0 10px 30px rgba(255,80,60,.35)}
+
+.featured.pab{border-color:#5a3517;background:linear-gradient(160deg,#2a1708,#150c06 60%)}
+.featured.pab .art{background:radial-gradient(circle at 50% 40%,#ff9a3c,#c2410c 45%,#3b1606 85%);display:grid;place-items:center;padding:30px}
+.mini-phone{width:200px;height:380px;border-radius:32px;background:#1a1412;padding:8px;box-shadow:0 30px 60px rgba(0,0,0,.45);transform:rotate(-6deg);transition:.5s}
+.featured.pab:hover .mini-phone{transform:rotate(0) scale(1.04)}
+.mp-screen{height:100%;border-radius:25px;background:#fffaf5;padding:30px 12px 12px;color:#1f1a17;font-size:.62rem;display:flex;flex-direction:column;gap:7px}
+.mp-h{font-family:'Space Grotesk';font-weight:700;font-size:.9rem}
+.mp-wx{background:linear-gradient(120deg,#ffd9a8,#ffe9c9);border-radius:10px;padding:8px}
+.mp-st{display:flex;gap:8px;align-items:center;background:#fff;border-radius:10px;padding:6px;box-shadow:0 2px 6px rgba(0,0,0,.06)}
+.mp-st span{width:30px;height:30px;border-radius:8px;display:grid;place-items:center;font-size:.95rem}
+.mp-st b{display:block;font-size:.66rem}.mp-st small{color:#9a8c82}
+.mp-cta{margin-top:auto;text-align:center;background:#ff7a1a;color:#fff;border-radius:10px;padding:9px;font-weight:700}
+.mp-float{position:absolute;right:18px;top:26px;background:#fff;color:#1f1a17;border-radius:12px;padding:8px 12px;font-size:.75rem;font-weight:600;box-shadow:0 10px 24px rgba(0,0,0,.25);animation:fl 4s ease-in-out infinite}
+@keyframes fl{50%{transform:translateY(-8px)}}
+.featured.pab p{color:#d8c2ae}.featured.pab .mini-stats b{color:#ffb070}.featured.pab .mini-stats span{color:#a08670}
+.featured.pab .badge{background:rgba(255,140,40,.14);color:#ffb070;border-color:rgba(255,140,40,.35)}
+.featured.pab .btn.fire{background:linear-gradient(120deg,#ff7a1a,#ff4d4d)}
 @media(max-width:860px){.featured{grid-template-columns:1fr}.featured .art{min-height:260px}}
 
 /* project grid */
@@ -177,12 +194,12 @@ footer{padding:40px 0;text-align:center;color:var(--dim);font-size:.85rem}
   <p class="lead rv">I'm a third-year Software Engineering student at Asia Pacific University in Kuala Lumpur. I've built Flutter and React apps, a 3D horror game in the browser, and AI-powered desktop tools. I also shoot photos and edit video.</p>
   <div class="btns rv">
     <a class="btn p" href="#work">See my work →</a>
-    <a class="btn s" href="best-project.html">🔥 Best project: Last Light</a>
+    <a class="btn s" href="best-project.html">🍜 Best project: PickABite</a>
   </div>
   <div class="stats rv">
     <div class="stat"><b data-count="3.65" data-dec="2">0</b><span>CGPA at APU</span></div>
     <div class="stat"><b data-count="6">0</b><span>Projects shipped</span></div>
-    <div class="stat"><b data-count="15" data-suf="k+">0</b><span>Lines in my game</span></div>
+    <div class="stat"><b data-count="7.4" data-dec="1" data-suf="k+">0</b><span>Dart lines in PickABite</span></div>
     <div class="stat"><b data-count="11">0</b><span>Languages coded</span></div>
   </div>
 </div></header>
@@ -192,20 +209,26 @@ footer{padding:40px 0;text-align:center;color:var(--dim);font-size:.85rem}
   <h2 class="sec-h rv">Things I've built</h2>
   <p class="sec-sub rv">Mobile apps, web apps, a game and desktop tools. Most of these I built solo, from the first idea to a working build.</p>
 
-  <a href="best-project.html" class="featured rv">
+  <a href="best-project.html" class="featured pab rv">
     <div class="art">
-      <canvas id="ash"></canvas>
-      <div class="skyline"></div><div class="tower"></div>
-      <div class="title">LAST LIGHT</div>
+      <div class="mini-phone"><div class="mp-screen">
+        <div class="mp-h">What are you craving?</div>
+        <div class="mp-wx">31°C · light rain later 🌦️</div>
+        <div class="mp-st"><span style="background:#ffe8d1">🍛</span><div><b>Nasi Lemak Corner</b><small>~8 min · ★ 4.7</small></div></div>
+        <div class="mp-st"><span style="background:#ffe1e1">🍜</span><div><b>Uncle Wong Noodles</b><small>~12 min · ★ 4.5</small></div></div>
+        <div class="mp-st"><span style="background:#e3f3ff">🧋</span><div><b>Bubble Bar</b><small>~4 min · ★ 4.8</small></div></div>
+        <div class="mp-cta">Pickup 12:20 – 12:30</div>
+      </div></div>
+      <div class="mp-float">🔔 Your order is ready!</div>
     </div>
     <div class="info">
       <span class="badge">★ FEATURED · BEST PROJECT</span>
-      <h3>Last Light: a 3D survival horror game</h3>
-      <p>A first-person horror game that runs in the browser, built with Three.js. You sneak through a ruined city, hide from monsters that hunt by sound and light, find supplies and craft gear, and get through toxic dust storms, one day at a time.</p>
+      <h3>PickABite: order campus food ahead</h3>
+      <p>A Flutter and Firebase app for pre-ordering food on campus. Students, stall vendors and the canteen committee share one live database. I built the whole Student module: browsing, cart, 10-minute pickup slots, FPX and QR payments, live tracking and QR pickup.</p>
       <div class="mini-stats">
-        <div><b>15k+</b><span>lines of JS</span></div>
-        <div><b>25</b><span>ES modules</span></div>
-        <div><b>5</b><span>monster types</span></div>
+        <div><b>7.4k+</b><span>lines of Dart I wrote</span></div>
+        <div><b>10</b><span>student use cases</span></div>
+        <div><b>3</b><span>roles, 1 database</span></div>
       </div>
       <span class="btn fire">Read the case study →</span>
     </div>
@@ -213,17 +236,16 @@ footer{padding:40px 0;text-align:center;color:var(--dim);font-size:.85rem}
 
   <div class="grid">
     <div class="card rv">
-      <div class="ic" style="background:rgba(251,191,36,.12)">🍜</div>
-      <h3>PickABite</h3>
-      <div class="role">Team of 3 · I built the Student module · 2026</div>
-      <p>A campus food pre-ordering app shared by students, stall vendors and the canteen committee, all on one Firestore database.</p>
+      <div class="ic" style="background:rgba(255,90,46,.14)">🔦</div>
+      <h3>Last Light</h3>
+      <div class="role">Solo · 3D browser game · 2026</div>
+      <p>A first-person survival horror game built with Three.js. Sneak through a ruined city, hide from monsters that hunt by sound and light, and get through toxic dust storms one day at a time.</p>
       <ul>
-        <li>Stall search, menus, cart with 10-minute pickup slots</li>
-        <li>FPX payment (ToyyibPay sandbox), QR e-wallet and QR pickup codes</li>
-        <li>Order chat with vendors, Google sign-in, weather card and campus map</li>
-        <li>MVVM with Provider, with integration tests for the ordering flow</li>
+        <li>About 15,000 lines of JavaScript across 25 ES modules, with no game engine</li>
+        <li>Monster AI with hearing, sight, stalking and routing through doors</li>
+        <li>Crafting, hunger and thirst, and a story engine where each day is written as data</li>
       </ul>
-      <div class="chips"><span class="chip">Flutter</span><span class="chip">Dart</span><span class="chip">Firebase</span><span class="chip">Firestore</span><span class="chip">OpenStreetMap</span></div>
+      <div class="chips"><span class="chip">JavaScript</span><span class="chip">Three.js</span><span class="chip">WebAudio</span><span class="chip">Game AI</span></div>
     </div>
 
     <div class="card rv">
@@ -379,15 +401,6 @@ document.querySelectorAll('[data-count]').forEach(n=>{
 document.querySelectorAll('.card').forEach(c=>c.addEventListener('mousemove',e=>{
   const r=c.getBoundingClientRect();c.style.setProperty('--mx',e.clientX-r.left+'px');c.style.setProperty('--my',e.clientY-r.top+'px')}));
 
-// falling ash on featured card
-const cv=document.getElementById('ash'),cx=cv.getContext('2d');let P=[];
-function size(){cv.width=cv.offsetWidth;cv.height=cv.offsetHeight;
-  P=Array.from({length:70},()=>({x:Math.random()*cv.width,y:Math.random()*cv.height,r:Math.random()*2+.5,s:Math.random()*.6+.2,d:Math.random()*.6-.3}))}
-size();addEventListener('resize',size);
-(function ash(){cx.clearRect(0,0,cv.width,cv.height);
-  for(const p of P){p.y+=p.s;p.x+=p.d+Math.sin(p.y/40)*.2;if(p.y>cv.height){p.y=-5;p.x=Math.random()*cv.width}
-    cx.fillStyle=`rgba(255,${150+p.r*30|0},120,${.25+p.r/5})`;cx.beginPath();cx.arc(p.x,p.y,p.r,0,7);cx.fill()}
-  requestAnimationFrame(ash)})();
 </script>
 </body>
 </html>
